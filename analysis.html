@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockLens | Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">StockLens</a>
+      <a href="index.html">Home</a>
+      <a href="database.html">Database</a>
+      <a href="analysis.html" class="active">Analysis</a>
+      <a href="about.html">About</a>
+      <button onclick="toggleDark()" id="darkBtn">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>Analysis</h1>
+      <p>Exploratory data analysis done in Jupyter Notebook with Pandas, NumPy, Matplotlib and Seaborn.</p>
+    </section>
+
+    <section>
+      <h2>Dataset description</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>stocklens_nifty_stocks.csv</h3>
+          <dl>
+            <dt>Source:</dt><dd>Kaggle, NIFTY 50 Stock Market Data (2000-2021), originally from NSE</dd>
+            <dt>Rows:</dt><dd>51,014 (one row = one stock on one trading day)</dd>
+            <dt>Columns:</dt><dd>17 (Date, Symbol, Company Name, Industry, Series, Prev Close, Open, High, Low, Last, Close, VWAP, Volume, Turnover, Trades, Deliverable Volume, %Deliverble)</dd>
+            <dt>Period:</dt><dd>3 January 2000 to 30 April 2021</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Data cleaning</h3>
+          <ul>
+            <li>13 ticker names merged into 10 companies</li>
+            <li>Trades missing before June 2011: kept empty, not invented</li>
+            <li>Delivery % filled with each stock's median</li>
+            <li>25 split/bonus days flagged so they don't look like crashes</li>
+            <li>0 duplicate rows found</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="charts">
+      <h2>Charts and insights</h2>
+      <p class="note">A "big fall" means the stock closed 3% or more below the previous day.</p>
+      <div class="cards">
+        <figure class="card wide">
+          <img src="images/bigfall-by-year.png" alt="Bar chart of the percentage of trading days with a fall of 3% or more, by year">
+          <figcaption><strong>Chart 1.</strong> Crises stand out: big falls hit 17.3% of days in 2008 and 15.5% in 2000, but only 1.2% in 2017.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/box-crisis-normal.png" alt="Box plot of daily returns on normal days and crisis days">
+          <figcaption><strong>Chart 2.</strong> On crisis days the median return is -0.23% and the box is about twice as wide as on normal days.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/heatmap-stock-period.png" alt="Heatmap of big-fall rate by stock and period">
+          <figcaption><strong>Chart 3.</strong> Tata Steel in 2008-14 is darkest (12.7%). Almost every stock is calmer in 2015-21.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/violin-period.png" alt="Violin plot of daily returns for each period">
+          <figcaption><strong>Chart 4.</strong> Most days are quiet, but extreme days happen more often than a bell curve predicts. 2015-21 is the narrowest.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/bars-weekday-industry.png" alt="Bar charts of intraday range by weekday and big-fall rate by industry">
+          <figcaption><strong>Chart 5.</strong> Volatility is almost the same every weekday, but Metals fall sharply on 10.1% of days against 3.4% for Consumer Goods.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/scatter-infy-tcs.png" alt="Scatter plot of Infosys and TCS daily returns">
+          <figcaption><strong>Chart 6.</strong> Infosys and TCS have a correlation of 0.60, so on most days they rise or fall together.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/correlation-heatmap.png" alt="Correlation heatmap of daily returns of the 10 stocks">
+          <figcaption><strong>Chart 7.</strong> All stocks move together; Sun Pharma has the weakest links (0.20-0.26), so it is the best diversifier.</figcaption>
+        </figure>
+        <figure class="card wide">
+          <img src="images/growth-of-100.png" alt="Line chart of the growth of 100 rupees invested in each stock from 2005">
+          <figcaption><strong>Chart 8.</strong> 100 rupees in 2005 grew to 2,686 in HDFC Bank but only 268 in Tata Steel.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key findings</h2>
+      <ol>
+        <li><strong>Crises change everything:</strong> big-fall days rise from 4.97% in normal times to 18.14% in crisis periods.</li>
+        <li><strong>Sector matters:</strong> metals and banking fall sharply far more often than consumer goods and pharma. In the COVID crash SBI fell 43%, Hindustan Unilever only 18%.</li>
+        <li><strong>Markets became calmer:</strong> the big-fall rate dropped from 6.89% (2000-07) to 3.78% (2015-21).</li>
+        <li><strong>Compare like with like:</strong> Infosys looked riskier than TCS only because its data includes the dot-com crash; from 2005 both are about 4%.</li>
+      </ol>
+      <p class="note"><strong>Limitations:</strong> only 10 large companies that are in the NIFTY 50 today; data ends in April 2021; returns exclude dividends; patterns are associations, not causes.</p>
+    </section>
+  </main>
+  <footer>
+    <p>StockLens | Integrated Semester Project (FSD + DBMS + EDA) | MIT Vishwaprayag University, Solapur</p>
+    <p>Data: NIFTY 50 Stock Market Data (2000-2021), Kaggle / NSE</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
