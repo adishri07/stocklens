@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockLens | About</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">StockLens</a>
+      <a href="index.html">Home</a>
+      <a href="database.html">Database</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="about.html" class="active">About</a>
+      <button onclick="toggleDark()" id="darkBtn">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>About the project</h1>
+      <p>StockLens is a solo integrated project for Full Stack Development I, DBMS and EDA at MIT Vishwaprayag University, Solapur. One dataset flows through all three courses: it is stored in a database, analysed in Python and presented on this website.</p>
+    </section>
+
+    <section>
+      <h2>Project overview</h2>
+      <p>Stock prices are easy to find, but the risk behind them is not. StockLens uses 21 years of daily trading data (2000-2021) for 10 NIFTY 50 companies from 7 sectors to answer these questions:</p>
+      <ul>
+        <li>How often do India's biggest stocks fall sharply (3% or more) in one day?</li>
+        <li>Which sectors are riskier, and which are defensive?</li>
+        <li>How do stocks behave in a crisis such as 2008 or COVID in 2020?</li>
+        <li>Has the market become calmer over the last 21 years?</li>
+        <li>Do stocks in the same sector move together?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Objectives</h2>
+      <div class="cards">
+        <article class="card"><h3>1. Store</h3><p>Design a normalised MySQL database (BCNF) holding all 51,014 records.</p></article>
+        <article class="card"><h3>2. Clean</h3><p>Fix renamed tickers, missing values and unadjusted split prices.</p></article>
+        <article class="card"><h3>3. Analyse</h3><p>Measure returns, volatility and big-fall days by stock, sector and period.</p></article>
+        <article class="card"><h3>4. Present</h3><p>Explain the database and findings on a clear, responsive website.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it was built</h2>
+      <ol>
+        <li><strong>Raw data:</strong> 10 stock CSV files and metadata from Kaggle (NSE)</li>
+        <li><strong>MySQL database:</strong> ER diagram, normalisation, schema.sql, data.sql and 25 SQL queries</li>
+        <li><strong>Python EDA:</strong> cleaning, new features, statistics and charts in Jupyter Notebook</li>
+        <li><strong>Website:</strong> HTML, CSS and JavaScript, hosted on GitHub Pages</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Project phases</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Phase</th><th>Work done</th></tr></thead>
+          <tbody>
+          <tr><td>Phase 1: Planning</td><td>Problem statement, dataset, ER diagram, EDA questions, wireframes</td></tr>
+          <tr><td>Phase 2: Progress</td><td>Database built and loaded, data cleaned, first charts and web pages</td></tr>
+          <tr><td>Phase 3: Final</td><td>Complete database and queries, full EDA notebook and report, finished website on GitHub Pages</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Team member and contribution</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Member</th><th>PRN</th><th>What I built</th></tr></thead>
+          <tbody>
+          <tr><td>Adishri Sujeet Bhattad</td><td>SCFU125118</td><td>Everything: database design, EDA notebook, and all four web pages with CSS and JavaScript</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tools used</h2>
+      <ul>
+        <li>HTML, CSS and JavaScript</li>
+        <li>MySQL</li>
+        <li>Python (Pandas, NumPy, Matplotlib, Seaborn) in Jupyter Notebook</li>
+        <li>Git, GitHub and GitHub Pages</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Future scope</h2>
+      <ul>
+        <li>Extend the data to 2026 with current NSE records</li>
+        <li>Add more companies per sector and quarterly results</li>
+        <li>Connect the website to the live MySQL database</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>StockLens | Integrated Semester Project (FSD + DBMS + EDA) | MIT Vishwaprayag University, Solapur</p>
+    <p>Data: NIFTY 50 Stock Market Data (2000-2021), Kaggle / NSE</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
