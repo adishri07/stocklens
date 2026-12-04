@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockLens | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">StockLens</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="database.html">Database</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="about.html">About</a>
+      <button onclick="toggleDark()" id="darkBtn">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>StockLens</h1>
+      <p><strong>How risky are India's biggest stocks?</strong></p>
+      <p>A database and data analysis of 21 years of daily NSE trading data for 10 NIFTY 50 companies, presented on one website.</p>
+      <a class="btn" href="database.html">See the Database</a>
+      <a class="btn" href="analysis.html">See the Analysis</a>
+    </section>
+
+    <section>
+      <h2>Problem statement</h2>
+      <p>Retail investors can see a stock's price, but rarely know how often it crashes, which sectors are riskier, or how stocks behave in a crisis. StockLens stores 21 years of NSE data in a MySQL database, analyses it with Python, and explains the results on this website.</p>
+    </section>
+
+    <section>
+      <h2>Project at a glance</h2>
+      <div class="cards">
+        <article class="card stat"><strong>51,014</strong>daily price records</article>
+        <article class="card stat"><strong>10</strong>NIFTY 50 stocks</article>
+        <article class="card stat"><strong>7</strong>sectors</article>
+        <article class="card stat"><strong>21</strong>years (2000-2021)</article>
+      </div>
+    </section>
+
+    <section>
+      <h2>How the three courses connect</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>1. DBMS</h3>
+          <p>ER diagram, normalisation to BCNF and a MySQL database with 7 tables holding all 51,014 records.</p>
+          <a href="database.html">Database page</a>
+        </article>
+        <article class="card">
+          <h3>2. EDA</h3>
+          <p>Data cleaning, statistics and Matplotlib/Seaborn charts that answer the risk questions.</p>
+          <a href="analysis.html">Analysis page</a>
+        </article>
+        <article class="card">
+          <h3>3. Full Stack</h3>
+          <p>This website, made with HTML, CSS and JavaScript, so anyone can understand the work.</p>
+          <a href="about.html">About page</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Team</h2>
+      <ul>
+        <li>Adishri Sujeet Bhattad (SCFU125118) - Solo project: database, analysis and website</li>
+      </ul>
+      <p class="note">B.Tech CSE, Semester III | MIT Vishwaprayag University, Solapur</p>
+    </section>
+
+    <aside class="card highlight">
+      <h3>Key finding</h3>
+      <p>Sharp one-day falls of 3% or more happened on <strong>5.72%</strong> of trading days overall, but on <strong>18.14%</strong> of days during the 2008 crisis and the 2020 COVID crash.</p>
+    </aside>
+  </main>
+  <footer>
+    <p>StockLens | Integrated Semester Project (FSD + DBMS + EDA) | MIT Vishwaprayag University, Solapur</p>
+    <p>Data: NIFTY 50 Stock Market Data (2000-2021), Kaggle / NSE</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

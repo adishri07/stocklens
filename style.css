@@ -1,0 +1,83 @@
+/* StockLens - one stylesheet used by all four pages */
+
+/* ---------- Basic page settings ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background-color: #f4f8f7; color: #16232e; line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, serif; color: #0e3b43; margin-bottom: 10px; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; }
+p, ul, ol, dl, figure, pre, fieldset { margin-bottom: 12px; }
+ul, ol { padding-left: 25px; }
+a { color: #0e7c66; }
+
+/* ---------- Navbar (same on every page) ---------- */
+header { background-color: #0e3b43; position: sticky; top: 0; z-index: 10; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 5%; }
+.logo { font-family: Georgia, serif; font-size: 1.4rem; font-weight: bold; color: white; text-decoration: none; margin-right: auto; }
+nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 20px; }
+nav a:hover, nav a.active { background-color: #0e7c66; }
+.logo:hover { background-color: transparent; }
+
+/* ---------- Buttons ---------- */
+button, .btn { background-color: #0e7c66; color: white; border: none; border-radius: 20px; padding: 8px 18px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background-color: #0b6453; }
+#darkBtn { background-color: #e3a72f; color: #16232e; }
+
+/* ---------- Main layout ---------- */
+main { padding: 25px 5%; max-width: 1200px; margin: 0 auto; }
+section { margin-bottom: 35px; }
+.hero { background-color: #0e3b43; color: white; border-radius: 20px; padding: 35px; }
+.hero h1 { color: white; font-size: 2.8rem; }
+.hero .btn { margin-top: 8px; margin-right: 8px; }
+.links { font-weight: bold; }
+.note { font-size: 0.9rem; color: #5b6672; }
+
+/* ---------- Cards (flexbox) ---------- */
+.cards { display: flex; flex-wrap: wrap; gap: 15px; }
+.card { flex: 1 1 240px; min-width: 0; background-color: white; border: 1px solid #dce3e2; border-radius: 15px; padding: 16px; }
+.wide { flex: 1 1 420px; }
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 2rem; color: #0e7c66; }
+.highlight { background-color: #fff4d6; }
+.query { flex: none; margin-bottom: 15px; }
+
+/* ---------- Tables ---------- */
+.scroll { overflow-x: auto; border: 1px solid #dce3e2; border-radius: 10px; margin-bottom: 12px; }
+.tall { max-height: 400px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; background-color: white; font-size: 0.9rem; }
+th { background-color: #0e3b43; color: white; position: sticky; top: 0; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid #dce3e2; white-space: nowrap; }
+td.up { color: #0e7c66; font-weight: bold; }
+td.down { color: #d2553f; font-weight: bold; }
+
+/* ---------- Images, code, form ---------- */
+img { width: 100%; border-radius: 10px; background-color: white; }
+figcaption { font-size: 0.9rem; padding-top: 6px; }
+pre { background-color: #16232e; color: #f1f5f9; border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 0.85rem; }
+.output { display: none; margin-top: 10px; }
+fieldset { border: 1px solid #dce3e2; border-radius: 10px; padding: 12px; background-color: white; }
+input, select { padding: 8px 12px; border: 1px solid #b9c6c4; border-radius: 10px; font-size: 1rem; }
+input { width: 60%; }
+
+/* ---------- Footer ---------- */
+footer { text-align: center; padding: 18px; background-color: #0e3b43; color: white; font-size: 0.9rem; }
+
+/* ---------- Dark mode (class added by JavaScript) ---------- */
+body.dark { background-color: #101820; color: #e9edf1; }
+body.dark h1, body.dark h2, body.dark h3 { color: #9fe3d2; }
+body.dark .card, body.dark fieldset, body.dark table { background-color: #1c2731; border-color: #334155; }
+body.dark td { border-color: #334155; }
+body.dark .highlight { background-color: #3a3214; }
+body.dark .note { color: #9aa6b2; }
+body.dark a { color: #5fd3b3; }
+body.dark nav a { color: white; }
+
+/* ---------- Mobile screens ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 1.7rem; }
+  .hero { padding: 20px; }
+  .hero h1 { font-size: 2rem; }
+  .logo { width: 100%; }
+  input { width: 100%; margin-bottom: 8px; }
+}
